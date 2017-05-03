@@ -1,8 +1,8 @@
 * Описание базовых классов
 
 Ниже описаны основные подлежащие реализации виртуальные методы и свойства следующих базовых классов
-+ [[#RSS_Kernel][RSS_Kernel]]
-+ [[#RSS_Object][RSS_Object]]
++ [[#rss_kernel][RSS_Kernel]]
++ [[#rss_object][RSS_Object]]
 
 
 ** RSS_Kernel
