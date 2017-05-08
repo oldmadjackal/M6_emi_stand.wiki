@@ -124,7 +124,7 @@
 
 ** Диалоговое окно списка компонентов
 
-
+[[https://github.com/oldmadjackal/M6_emi_stand/blob/master/Doc/Wiki/UI_Object_Flyer_1.png]]
 
 ** Примеры
 
