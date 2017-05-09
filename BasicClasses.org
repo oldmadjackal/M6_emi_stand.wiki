@@ -4,11 +4,11 @@
 + [[#rss_kernel][RSS_Kernel]]
 + [[#rss_object][RSS_Object]]
 + [[#rss_unit][RSS_Unit]]
-+ [[#rss_unit_warhead][RSS_Unit_WarHead]]
-+ [[#rss_unit_homing][RSS_Unit_Homing]]
-+ [[#rss_unit_control][RSS_Unit_Control]]
-+ [[#rss_unit_engine][RSS_Unit_Engine]]
-+ [[#rss_unit_model][RSS_Unit_Model]]
++ [[#rss_unit_warhead][RSS_Unit_WarHead - компонент "Боевая часть"]]
++ [[#rss_unit_homing][RSS_Unit_Homing - компонент "Система наведения"]]
++ [[#rss_unit_control][RSS_Unit_Control - компонент "Система управления"]]
++ [[#rss_unit_engine][RSS_Unit_Engine - компонент "Двигатель"]]
++ [[#rss_unit_model][RSS_Unit_Model - компонент "Динамическая и кинематическая модель"]]
 
 
 ** RSS_Kernel
