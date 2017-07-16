@@ -22,3 +22,10 @@
 
 *INFO* (сокращенное - I) - Выдает параметры заданного объекта
 | BLAST INFO {Имя}
+
+** Примеры
+
+#+BEGIN_EXAMPLE 
+blast cr blast_1 5 10 Missile_1
+blast cr blast_2 1 3 120.0 0.0 300.0
+#+END_EXAMPLE
