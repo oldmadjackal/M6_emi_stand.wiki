@@ -12,6 +12,9 @@
 * [Объект Flyer - простой летательный аппарат](UI_Object_Flyer)
 * [Объект Missile - простая ракета](UI_Object_Missile)
 
+## Объекты - компонентные каркасы
+* [Объект Rocket-Lego - компонентный каркас НУР](UI_Object_RocketLego)
+
 ## Объекты-эффекты
 * [Объект Blast - взрыв](UI_Event_Blast)
 
