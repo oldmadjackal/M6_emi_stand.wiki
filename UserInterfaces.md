@@ -9,8 +9,9 @@
 ## Объекты
 * [Объект Marker - позиционный маркер](UI_Object_Marker)
 * [Объект Body - простое тело](UI_Object_Body)
-* [Объект Flyer - простой летательный аппарат](UI_Object_Flyer)
+* [Объект Flyer - простой подвижный объект](UI_Object_Flyer)
 * [Объект Missile - простая ракета](UI_Object_Missile)
+* [Объект Sadarm - СКБЭ типа SADARM](UI_Object_Sadarm)
 
 ## Объекты-эффекты
 * [Объект Blast - взрыв](UI_Event_Blast)
