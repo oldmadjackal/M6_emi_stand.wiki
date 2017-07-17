@@ -13,7 +13,7 @@
 * [Объект Missile - простая ракета](UI_Object_Missile)
 
 ## Объекты - компонентные каркасы
-* [Объект Rocket-Lego - компонентный каркас НУР](UI_Object_RocketLego)
+* [Объект Rocket-Lego - компонентный каркас НУР](UI_Object_Rocket_Lego)
 
 ## Объекты-эффекты
 * [Объект Blast - взрыв](UI_Event_Blast)
