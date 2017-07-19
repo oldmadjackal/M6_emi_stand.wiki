@@ -23,6 +23,7 @@
 * [Компонент EWunit - доплеровская станция обнаружения пусков ракет](UI_Unit_EWunit)
 * [Компонент EngineSimple - простой двигатель ракеты](UI_Unit_EngineSimple)
 * [Компонент ModelSimple - простая модель движения ракеты](UI_Unit_ModelSimple)
+* [Компонент WarHeadSimple - простая боевая часть](UI_Unit_WarHeadSimple)
 
 ## Задачи
 * [Задача Battle - сценарный бой](UI_Task_Battle)
