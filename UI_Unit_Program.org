@@ -204,6 +204,9 @@ ToPoint(x, z, d_time [, limit_type, limit_value])
              }
 #+END_EXAMPLE
 
+**** ToLine
+Функция. Задаёт выход на указанную линию.
+
 ToLine(x, z, azim, d_time [, limit_type, limit_value])
 
 + x - координата X базовой точки
