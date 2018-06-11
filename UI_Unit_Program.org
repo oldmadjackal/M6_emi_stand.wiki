@@ -168,6 +168,7 @@ return ;
 *** Управление объектом-носителем :
 |Turn|Изменить угол ориентации|[[#turn][смотри ниже]]|
 |ToPoint|Двигаться в заданную точку|[[#topoint][смотри ниже]]|
+|ToLine|Выход на заданную линию|[[#toline][смотри ниже]]|
 
 **** Turn
 Функция. Изменяет заданный угол ориентации.
@@ -185,24 +186,47 @@ Turn(element, value)
 **** ToPoint
 Функция. Задаёт движение к указанной точке.
 
-ToPoint(x, z, d_time)
+ToPoint(x, z, d_time [, limit_type, limit_value])
 
 + x - целевая координата X
-+ y - целевая координата Y
++ z - целевая координата Z
 + d_time - квант времени контроля
++ limit_type - вид ограничения манёвра: R-радиус, G-перегрузка
++ limit_value - величина ограничения манёвра
 
 Если в течении d_time объект достигает указанной точки, то функция возвращает 1, в противном случае - 0.
 
 #+BEGIN_EXAMPLE 
-       done=ToPoint(destination.x, destination.z, $dTime) ;
+       done=ToPoint(destination.x, destination.z, $dTime, "G", 5) ;
     if(done) {
                  Log("Point reached: " @ atos(destination.x) @ ":"  @ atos(destination.z)) ;
                   ... Выбор новой целевой точки движения ...
              }
 #+END_EXAMPLE
 
+ToLine(x, z, azim, d_time [, limit_type, limit_value])
+
++ x - координата X базовой точки
++ z - координата Z базовой точки
++ azim - азимутальная ориентация линии
++ d_time - квант времени контроля
++ limit_type - вид ограничения манёвра: R-радиус, G-перегрузка
++ limit_value - величина ограничения манёвра
+
+Если в течении d_time объект достигает указанной точки, то функция возвращает 1, в противном случае - 0.
+
+#+BEGIN_EXAMPLE 
+       done=ToLine(destination.x, destination.z, destination.azim, $dTime, "G", 5) ;
+    if(done)
+    {
+         Log("Боевой курс") ;
+                  ... Следующий шаг управления ...
+    }
+#+END_EXAMPLE
+
 *** Взаимодействие с другими компонентами объекта-носителя
 |GetTargets|Выдать список наблюдаемых целей|[[#gettargets][смотри ниже]]|
+|DetectOrders|Выявление групповых целей|[[#detectorders][смотри ниже]]|
 
 **** GetTargets
 Метод структурной переменной. При исполнении метода выдаются список целей, наблюдаемых указанным компонентом, которые заносятся в структурированный массив со следующими полями:
@@ -228,12 +252,49 @@ targets.GetTargets(component_name)
      if(targets.count)  Message("Targets!") ;#+END_EXAMPLE
 #+END_EXAMPLE
 
+**** DetectOrders
+Метод структурной переменной. При исполнении метода по заданному списку целей выявляются группы целей, такие, что дистанция между целями в одной группе не превышает заданную. Входной список являются структурированным массивом, аналогичным описанным для метода GetTargets, а выходной - со следующими полями:
+|object|имя объекта-цели|
+|x|координата X, относительно объекта-носителя|
+|y|координата Y, относительно объекта-носителя|
+|z|координата Z, относительно объекта-носителя|
+|special|специальная информация по цели|
+|azim|азимутальное направление главной оси формации группы|
+Вызов метода имеет следующую структуру:
+
+orders.DetectOrders(targets_list, interval)
+
++ targets_list - список целей
++ interval - максимальное расстояние между целями, принадлежащими одной группе
+
+#+BEGIN_EXAMPLE 
+<unknown>  targets ;
+<unknown>  orders ;
+
+       targets.GetTargets ("radar") ;
+    if(targets.count>0)
+    {
+          orders.DetectOrder(targets, 100) ;
+       if(orders.count) 
+       {
+                 Log("Обнаружена групповая цель") ;
+
+          xyz.GetGlobalXYZ(orders[0].x, 0., orders[0].z) ;
+
+           destination.x   =xyz.x ;
+           destination.z   =xyz.z ;
+       }
+    }
+#+END_EXAMPLE
+
 *** Прочее:
 |$Time|Текущее время модели||
 |$TimeN|Следующее время модели||
 |$dTime|Шаг времени модели||
 |Log|Выдать сообщение в консоль отладки|[[#log][смотри ниже]]|
 |Message|Выдать сообщение на экран|[[#message][смотри ниже]]|
+|Distance|Определение дистанции до точки|[[#distance][смотри ниже]]|
+|GetGlobalXYZ|Получение абсолютных координат точки по относительным|[[#getglobalxyz][смотри ниже]]|
 
 **** Log
 Функция. Выдаёт указанное сообщение в консоль отладки.
@@ -255,5 +316,44 @@ Message(text)
 
 #+BEGIN_EXAMPLE 
     Message("Critical point!") ;
+#+END_EXAMPLE
+
+**** Distance
+Функция. Выдаёт расстояние до указанной точки.
+
+Distance(x, z)
+
++ x - координата X
++ z - координата Z
+
+#+BEGIN_EXAMPLE 
+       distance=Distance(destination.x, destination.z) ;
+    if(distance<1700)
+    {
+       ...
+    }
+#+END_EXAMPLE
+
+**** GetGlobalXYZ
+Метод структурной переменной. Переводит абсолютные координаты точки в относительные. Результат заносятся в структурированную переменную со следующими полями:
+|x|координата X|
+|y|координата Y|
+|z|координата Z|
+
+xyz_global.GetGlobalXYZ(x, y, z)
+
++ x - координата X
++ y - координата Y
++ z - координата Z
+
+#+BEGIN_EXAMPLE 
+       targets.GetTargets ("radar") ;
+        orders.DetectOrder(targets, 100) ;
+
+    if(orders) {
+                                   xyz.GetGlobalXYZ(orders[0].x, 0., orders[0].z) ;
+                     destination.x=xyz.x ;
+                     destination.z=xyz.z ;
+               }
 #+END_EXAMPLE
 
