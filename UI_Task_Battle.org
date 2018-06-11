@@ -58,6 +58,7 @@ MAP (сокращенное - M) - Отображение карты поля б
 | GREEN | зеленый
 | BLUE | синий
 
+[[https://github.com/oldmadjackal/M6_emi_stand/blob/master/Doc/Wiki/UI_Task_Battle_1.png]]
 
 ** RUN
 RUN (сокращенное - R) - Запустить моделирование по текущему сценарию
