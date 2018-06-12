@@ -62,4 +62,11 @@ rs lego warhead WarHeadSimple
 rs lego model ModelSimple
 rs.warhead tripping/a 200
 rs.warhead stripe sb 2 20
+
+rocket-lego cr kas1 ракета-1 0.45 2.5
+kas1 lego engine EngineSimple
+kas1 lego warhead WarHeadSimple
+kas1 lego model ModelSimple
+kas1.warhead tripping/a 250
+kas1.warhead pancakes sb 15 20 5 25
 #+END_EXAMPLE
